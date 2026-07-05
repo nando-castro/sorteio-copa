@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071b31">
+  <title>Bolão da Seleção</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="brand-mark" aria-hidden="true">★</div>
+      <div>
+        <p class="eyebrow">Rumo ao hexa</p>
+        <h1>Bolão da <span>Seleção</span></h1>
+        <p class="hero-copy">Cadastre os palpites e distribua os craques sem repetição.</p>
+      </div>
+      <div class="hero-badge"><strong id="participantTotal">0</strong><span>participantes</span></div>
+    </header>
+
+    <main>
+      <section class="card entry-card">
+        <div class="section-heading">
+          <div><span class="step">01</span><h2>Novo palpite</h2></div>
+          <p>Quem vai entrar no bolão?</p>
+        </div>
+        <div class="opponent-field">
+          <div class="match-flags" aria-hidden="true"><span>🇧🇷</span><b>×</b><span id="opponentFlag">🏳️</span></div>
+          <label>Adversário do Brasil
+            <input id="opponentName" type="text" list="countryList" maxlength="60" placeholder="Ex.: Argentina" autocomplete="off">
+            <datalist id="countryList"></datalist>
+          </label>
+        </div>
+        <div class="prize-fields">
+          <div class="prize-title"><span>🏆</span><div><strong>Premiação</strong><small>Informe os valores de cada categoria</small></div></div>
+          <label>Acertar o placar
+            <div class="money-input"><span>R$</span><input id="scorePrize" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"></div>
+          </label>
+          <label>Acertar o primeiro gol
+            <div class="money-input"><span>R$</span><input id="firstGoalPrize" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"></div>
+          </label>
+        </div>
+        <form id="participantForm" autocomplete="off">
+          <input type="hidden" id="editingId">
+          <label>Nome da pessoa
+            <input id="personName" type="text" maxlength="60" placeholder="Ex.: Fernando" required>
+          </label>
+          <div class="score-fields">
+            <label>Brasil
+              <input id="brazilScore" type="number" min="0" max="99" inputmode="numeric" placeholder="2" required>
+            </label>
+            <span class="versus">×</span>
+            <label>Adversário
+              <input id="opponentScore" type="number" min="0" max="99" inputmode="numeric" placeholder="1" required>
+            </label>
+          </div>
+          <div class="form-actions">
+            <button class="button primary" type="submit" id="submitButton">Adicionar ao bolão</button>
+            <button class="button ghost hidden" type="button" id="cancelEdit">Cancelar edição</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card participants-card">
+        <div class="section-heading">
+          <div><span class="step">02</span><h2>Participantes</h2></div>
+          <button class="text-button danger" id="clearParticipants" type="button">Limpar todos</button>
+        </div>
+        <div id="emptyParticipants" class="empty-state">
+          <div class="empty-icon">⚽</div>
+          <strong>Ninguém em campo ainda</strong>
+          <span>Adicione o primeiro palpite para começar.</span>
+        </div>
+        <div id="participantList" class="participant-list"></div>
+      </section>
+
+      <section class="card draw-card">
+        <div class="section-heading">
+          <div><span class="step">03</span><h2>Convocados</h2></div>
+          <p id="playerCount">0 jogadores</p>
+        </div>
+        <p class="helper">Um nome por linha. A lista fica salva e pode ser atualizada para qualquer convocação.</p>
+        <textarea id="playerNames" rows="9" aria-label="Lista de convocados"></textarea>
+        <div class="capacity" id="capacityMessage"></div>
+        <div class="draw-actions">
+          <button class="button draw-button" id="drawButton" type="button"><span>★</span> Sortear os craques</button>
+          <button class="button ghost" id="clearDraw" type="button">Desfazer sorteio</button>
+        </div>
+      </section>
+
+      <section id="resultsSection" class="results-section hidden">
+        <div class="results-title">
+          <div><p class="eyebrow">Resultado oficial</p><h2>Os craques de cada um</h2></div>
+          <button class="button small" id="copyResults" type="button">Copiar resultado</button>
+        </div>
+        <div id="resultsGrid" class="results-grid"></div>
+      </section>
+
+      <section class="card final-score-card">
+        <div class="section-heading">
+          <div><span class="step">04</span><h2>Resultado do jogo</h2></div>
+          <p>Preencha após a partida</p>
+        </div>
+        <form id="gameResultForm">
+          <div class="official-score">
+            <label>Brasil
+              <input id="finalBrazilScore" type="number" min="0" max="99" inputmode="numeric" placeholder="0" required>
+            </label>
+            <span class="versus">×</span>
+            <label>Adversário
+              <input id="finalOpponentScore" type="number" min="0" max="99" inputmode="numeric" placeholder="0" required>
+            </label>
+          </div>
+          <label class="first-goal-field">Quem marcou o primeiro gol do Brasil?
+            <input id="officialFirstScorer" type="text" list="scorerList" maxlength="60" placeholder="Selecione um jogador">
+            <datalist id="scorerList"></datalist>
+          </label>
+          <button class="button primary settle-button" type="submit">Apurar vencedores</button>
+        </form>
+      </section>
+
+      <section id="winnersSection" class="winners-section hidden">
+        <div class="winners-heading"><p class="eyebrow">Resultado do bolão</p><h2>Ganhadores</h2></div>
+        <div class="winner-grid">
+          <article class="winner-category">
+            <div class="winner-icon">🏆</div>
+            <div><small>ACERTOU O PLACAR</small><strong id="scorePrizeDisplay">R$ 0,00</strong></div>
+            <div id="scoreWinners" class="winner-names"></div>
+          </article>
+          <article class="winner-category">
+            <div class="winner-icon">⚽</div>
+            <div><small>JOGADOR DO PRIMEIRO GOL</small><strong id="goalPrizeDisplay">R$ 0,00</strong></div>
+            <div id="goalWinners" class="winner-names"></div>
+          </article>
+        </div>
+      </section>
+    </main>
+    <footer>Feito para torcer, palpitar e se divertir 🇧🇷</footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
